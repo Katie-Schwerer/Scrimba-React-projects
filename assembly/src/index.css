@@ -47,10 +47,11 @@ header p {
   justify-content: center;
 }
 
-.language {
+div.language {
   padding: 10px 20px;
   border-radius: 5px;
   font-weight: bold;
+  position: relative;
 }
 
 .word-section {
@@ -114,4 +115,19 @@ button.new-game {
 
 .hide {
   display: none;
+}
+
+/* Dimmed overlay with skull on "lost" languages */
+div.language.lost::before {
+    content: "💀";
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    font-size: 0.85rem;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.7);
 }

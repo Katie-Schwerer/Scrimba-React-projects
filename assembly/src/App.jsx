@@ -6,7 +6,9 @@ function App() {
   const currentWord = "React";
   const wordArray = currentWord.toUpperCase().split('');
   const [guess, setGuess] = React.useState([]);
-  console.log(guess);
+
+  let wrongGuessCount = guess.filter(letter => !wordArray.includes(letter)).length
+  console.log(wrongGuessCount);
   const alphabet = "abcdefghijklmnopqrstuvwxyz".toUpperCase().split('');
 
   function handleGuess(letter) {
@@ -26,15 +28,16 @@ function App() {
         <p>Well done! 🎉</p>
       </div>
       <section className="language-section">
-        {languages.map((language, item) => (
-          <div key={item} className="language" style={{ backgroundColor: language.backgroundColor, color: language.color}}>
+        {languages.map((language, item) => {
+          let lost = wrongGuessCount > item;
+          return <div key={item} className={`language ${lost ? "lost" : ""}`} style={{ backgroundColor: language.backgroundColor, color: language.color}}>
             {language.name}
           </div>
-        ))}
+        })}
       </section>
       <section className="word-section">
-        {wordArray.map((letter, item) => (
-          <div key={item} className={`letter`}><span class>{guess.includes(letter) ? letter : ""}</span></div>
+        {wordArray.map((letter, index) => (
+          <div key={index} className={`letter`}>{guess.includes(letter) ? letter : ""}</div>
         ))}
       </section>
       <section className="keyboard-section">
